@@ -1,3 +1,4 @@
+import { SeasonPicker } from "./Season";
 import { tour } from "./tour";
 import { useEffect, useState, useRef } from "react";
 import {
@@ -462,6 +463,7 @@ export function Service({
           <ArrowLeft /> Carte
         </button>
         <b>Démo · {shop ? "Restaurant" : "Client"}</b>
+        <SeasonPicker />
         {!checkout && (
           <button
             onClick={() => go(shop ? (order ? "suivi" : "") : "restaurant")}

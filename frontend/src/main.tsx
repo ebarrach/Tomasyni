@@ -1,3 +1,4 @@
+import { SeasonPicker, Seasons } from "./Season";
 import { persist, recover } from "./persistence";
 import { tour, end } from "./tour";
 import {
@@ -54,6 +55,7 @@ import {
 } from "../../shared/catalog";
 import "./integration.css";
 import "./portrait.css";
+import "./season.css";
 const name = (l: Line) => menu[l.id].name;
 const description = (l: Line) =>
   l.items
@@ -434,6 +436,7 @@ function App() {
             <Play size={15} fill="currentColor" />
             <span>Parcours </span>démo
           </button>
+          <SeasonPicker />
           <button className="demo switchRole" onClick={() => go("restaurant")}>
             <Store size={17} />
             Restaurant
@@ -937,4 +940,8 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  <Seasons>
+    <App />
+  </Seasons>,
+);
