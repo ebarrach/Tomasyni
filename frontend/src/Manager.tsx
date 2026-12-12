@@ -1,6 +1,8 @@
 import { useState } from "react";
 import {
   FolderOpen,
+  Trash2,
+  X,
   ImagePlus,
   LogIn,
   LogOut,
@@ -13,6 +15,8 @@ import { ids, menu, names, line } from "../../shared/catalog";
 import { Food, Scene } from "./Scene";
 import {
   type Role,
+  isDefaultFolder,
+  removal,
   type Status,
   signIn,
   useLibrary,
@@ -129,9 +133,9 @@ export function Manager({ go, role }: Go & { role: Role }) {
     [archives, A] = useState(false);
   const current = data.folders.find((f) => f.id === folder) ?? data.folders[0];
   const tom = role === "tom";
-  function commit(change: Parameters<typeof save>[1], message: string) {
+  function commit(change: () => Parameters<typeof save>[1], message: string) {
     try {
-      save(data, change);
+      save(data, change());
       M(message);
       E("");
       P("");
@@ -140,6 +144,49 @@ export function Manager({ go, role }: Go & { role: Role }) {
       M(String(err));
       return false;
     }
+  }
+  function removeButton(action: "folder" | "clear" | "product", item?: string) {
+    const label = item
+      ? "Supprimer " + names[item]
+      : action === "clear"
+        ? "Vider la catégorie"
+        : "Supprimer la catégorie";
+    const target = item
+      ? names[item]
+      : current.name + " (" + current.items.length + " produits)";
+    return (
+      <button
+        className="removeEntry"
+        title={label}
+        aria-label={label}
+        disabled={busy}
+        onClick={() => {
+          const question =
+            action === "folder"
+              ? "Supprimer la catégorie et son contenu"
+              : action === "clear"
+                ? "Vider la catégorie"
+                : "Supprimer le produit";
+          if (!window.confirm(question + " « " + target + " » ?")) return;
+          if (
+            commit(
+              () => removal(data, current.id, action, item),
+              item
+                ? "Produit supprimé."
+                : action === "clear"
+                  ? "Catégorie vidée."
+                  : "Catégorie supprimée.",
+            ) &&
+            action === "folder"
+          )
+            F("0");
+        }}
+      >
+        <Trash2 />
+        <X />
+        {!item && label}
+      </button>
+    );
   }
   function open(mode: string) {
     M("");
@@ -208,6 +255,12 @@ export function Manager({ go, role }: Go & { role: Role }) {
                 <ImagePlus size={18} />
                 Ajouter un produit
               </button>
+              {!isDefaultFolder(current.id) && (
+                <>
+                  {current.items.length > 0 && removeButton("clear")}
+                  {removeButton("folder")}
+                </>
+              )}
             </div>
             {edit && (
               <form
@@ -227,12 +280,12 @@ export function Manager({ go, role }: Go & { role: Role }) {
                     if (!photo) return M("Choisis une photo.");
                     const id = "u" + crypto.randomUUID();
                     commit(
-                      {
+                      () => ({
                         photos: { ...data.photos, [id]: { name, src: photo } },
                         folders: data.folders.map((f) =>
                           f === current ? { ...f, items: [id, ...f.items] } : f,
                         ),
-                      },
+                      }),
                       name + " ajouté à " + current.name + ".",
                     );
                   } else {
@@ -246,14 +299,14 @@ export function Manager({ go, role }: Go & { role: Role }) {
                     const id = crypto.randomUUID();
                     if (
                       commit(
-                        {
+                        () => ({
                           folders:
                             edit === "new"
                               ? [...data.folders, { id, name, items: [] }]
                               : data.folders.map((f) =>
                                   f === current ? { ...f, name } : f,
                                 ),
-                        },
+                        }),
                         "Catégorie enregistrée.",
                       ) &&
                       edit === "new"
@@ -324,6 +377,7 @@ export function Manager({ go, role }: Go & { role: Role }) {
                     <Food k={k} />
                   </div>
                   {names[k]}
+                  {data.photos[k] && removeButton("product", k)}
                 </div>
               ))}
             </div>
@@ -368,7 +422,7 @@ export function Manager({ go, role }: Go & { role: Role }) {
                   onChange={(e) => {
                     const state = e.target.value as Status;
                     commit(
-                      { states: { ...data.states, [i]: state } },
+                      () => ({ states: { ...data.states, [i]: state } }),
                       menu[i].name + " · " + states[state],
                     );
                   }}

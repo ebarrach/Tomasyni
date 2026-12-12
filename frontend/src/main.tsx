@@ -131,7 +131,7 @@ function App() {
     [panel, P] = useState(""),
     [run, R] = useState(0),
     [edit, E] = useState(-1),
-    [page, B] = useState(0),
+    [selectedPage, B] = useState(0),
     [time, T] = useState(-1),
     [paused, H] = useState(false),
     [turn, U] = useState(0);
@@ -139,7 +139,7 @@ function App() {
     start = useRef(0),
     wheel = useRef(0),
     disk = useRef<HTMLDivElement>(null);
-  const [group, G] = useState(0);
+  const [selectedGroup, G] = useState(0);
   const pizza = menu[l.id].pizza,
     base = pizza ? 0 : 4,
     demo = time >= 0;
@@ -153,8 +153,13 @@ function App() {
   );
   const folders = data.folders.filter((f) => f.items.length);
   const snacks = folders.flatMap((f) => f.items);
+  const stocked = new Set(snacks);
   const last = Math.ceil(listed.length / 4),
     pages = last + Math.ceil(snacks.length / 4);
+  const group = selectedGroup < folders.length ? selectedGroup : 0;
+  const page = selectedPage < pages ? selectedPage : 0;
+  const missing = (x: Line) =>
+    x.id === 4 && x.items.some((k) => !stocked.has(k));
   const first = ids[0] ?? 4;
   useEffect(() => {
     if (demo) return;
@@ -162,11 +167,28 @@ function App() {
       L(line(first));
       E(-1);
     }
-    C((old) =>
-      old.some((x) => !available(x.id))
-        ? old.filter((x) => available(x.id))
-        : old,
-    );
+    if (missing(l)) L({ ...l, items: l.items.filter((k) => stocked.has(k)) });
+    if (cart.some((x) => !available(x.id) || missing(x))) {
+      const remains = (x: Line) =>
+        available(x.id) && (x.id !== 4 || x.items.some((k) => stocked.has(k)));
+      if (edit >= 0) {
+        const edited = cart[edit];
+        E(
+          edited && remains(edited)
+            ? cart.slice(0, edit).filter(remains).length
+            : -1,
+        );
+      }
+      C((old) =>
+        old
+          .filter(remains)
+          .map((x) =>
+            missing(x)
+              ? { ...x, items: x.items.filter((k) => stocked.has(k)) }
+              : x,
+          ),
+      );
+    }
   }, [data, demo]);
   const pos = Math.max(0, ids.indexOf(l.id)),
     startPage = Math.floor(pos / 4),
@@ -452,12 +474,12 @@ function App() {
     return <Manager key={role} role={role} go={go} />;
   if (
     ["panier", "paiement"].includes(view) &&
-    batch.some((x) => !available(x.id))
+    batch.some((x) => !available(x.id) || missing(x))
   )
     return (
       <div className="desk">
         <section className="entry">
-          Une pizza de cette commande est indisponible.
+          Un produit de cette commande est indisponible.
           <button className="wide red" onClick={() => go("")}>
             Retour à la carte
           </button>
