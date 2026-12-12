@@ -1,3 +1,6 @@
+import { Login, Access, Manager } from "./Manager";
+import { useProfile, useLibrary } from "./shop";
+import { SeasonPicker, Seasons } from "./Season";
 import { persist, recover } from "./persistence";
 import { tour, end } from "./tour";
 import {
@@ -39,8 +42,7 @@ import "./style.css";
 import { Scene, img, Food, asset } from "./Scene";
 import {
   euros,
-  ids,
-  snacks,
+  ids as allIds,
   names,
   subtotal,
   menu,
@@ -54,12 +56,14 @@ import {
 } from "../../shared/catalog";
 import "./integration.css";
 import "./portrait.css";
+import "./season.css";
+import "./manager.css";
 const name = (l: Line) => menu[l.id].name;
 const description = (l: Line) =>
   l.items
     .map((k) => (k === "beef" ? "Pitta (bœuf ou poulet)" : names[k]))
     .join(", ");
-const last = Math.ceil(ids.length / 4);
+
 function Thumb({ id }: { id: number }) {
   return (
     <div className="thumb">
@@ -81,7 +85,13 @@ function App() {
   function update(t: Ticket) {
     localStorage.setItem(orderKey, JSON.stringify(t));
     setOrder(t);
-    persist(t);
+    // Les photos locales ne font pas partie du catalogue distant.
+    if (
+      !t.lines.some((l) =>
+        l.items.some((k) => k.startsWith("u") && k.length === 37),
+      )
+    )
+      persist(t);
   }
   function checkout() {
     const lines = cart.length ? cart : example();
@@ -133,10 +143,35 @@ function App() {
   const pizza = menu[l.id].pizza,
     base = pizza ? 0 : 4,
     demo = time >= 0;
-  const pos = ids.indexOf(l.id),
+  const role = useProfile(),
+    data = useLibrary();
+  const available = (i: number) =>
+    demo || !data.states[i] || data.states[i] === "visible";
+  const ids = allIds.filter(available);
+  const listed = allIds.filter(
+    (i) => available(i) || data.states[i] === "paused",
+  );
+  const folders = data.folders.filter((f) => f.items.length);
+  const snacks = folders.flatMap((f) => f.items);
+  const last = Math.ceil(listed.length / 4),
+    pages = last + Math.ceil(snacks.length / 4);
+  const first = ids[0] ?? 4;
+  useEffect(() => {
+    if (demo) return;
+    if (!available(l.id)) {
+      L(line(first));
+      E(-1);
+    }
+    C((old) =>
+      old.some((x) => !available(x.id))
+        ? old.filter((x) => available(x.id))
+        : old,
+    );
+  }, [data, demo]);
+  const pos = Math.max(0, ids.indexOf(l.id)),
     startPage = Math.floor(pos / 4),
     bookPizza = page < last;
-  const pageIds = ids.slice(page * 4, page * 4 + 4);
+  const pageIds = listed.slice(page * 4, page * 4 + 4);
   const offset = page === last ? 0 : (page - last) * 4;
   function snack(k: string) {
     W(false);
@@ -146,6 +181,7 @@ function App() {
   }
   const select = (id: number, keep = false) => {
     W(false);
+    if (!available(id)) id = first;
     if (id === 4) G(0);
     L(line(id));
     E(-1);
@@ -161,22 +197,22 @@ function App() {
     ).matches;
   function renderSheet(page: number) {
     const bookPizza = page < last,
-      pageIds = ids.slice(page * 4, page * 4 + 4),
+      pageIds = listed.slice(page * 4, page * 4 + 4),
       offset = (page - last) * 4;
     return (
       <div className="sheet">
         <label>
-          La carte · {page + 1} / {last + 7}
+          La carte · {page + 1} / {pages}
         </label>
         <h2>{bookPizza ? "Les pizzas" : "La friterie"}</h2>
         {bookPizza ? (
           pageIds.map((i) => (
-            <button key={i} onClick={() => select(i)}>
+            <button key={i} disabled={!available(i)} onClick={() => select(i)}>
               <div>
                 {menu[i].name}
                 <small>{description(line(i))}</small>
               </div>
-              <b>{euros(price(line(i)))}</b>
+              <b>{available(i) ? euros(price(line(i))) : "Indisponible"}</b>
               <ChevronRight />
             </button>
           ))
@@ -201,17 +237,25 @@ function App() {
     if (n === page) return;
     remember(vertical() ? page : null);
     U(n - page);
-    B((n + last + 7) % (last + 7));
+    B((n + pages) % pages);
   }
   function openBook() {
     remember(null);
-    B(pizza ? startPage : last + Math.floor((group * 6) / 4));
+    B(
+      pizza
+        ? Math.max(0, Math.floor(listed.indexOf(l.id) / 4))
+        : last +
+            Math.floor(
+              folders.slice(0, group).reduce((n, f) => n + f.items.length, 0) /
+                4,
+            ),
+    );
     U(1);
     P("book");
   }
   function move(n: number) {
-    if (pizza) select(ids[(pos + ids.length + n) % ids.length]);
-    else G((group + n + 5) % 5);
+    if (pizza && ids.length) select(ids[(pos + ids.length + n) % ids.length]);
+    else G((group + n + folders.length) % folders.length);
   }
   function add() {
     C((c) => (edit < 0 ? [...c, l] : c.map((v, i) => (i === edit ? l : v))));
@@ -296,7 +340,7 @@ function App() {
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape" && demo) stop();
-      if (demo || view) return;
+      if (demo || view || e.target instanceof HTMLSelectElement) return;
       if (
         panel === "book" &&
         vertical() &&
@@ -399,6 +443,27 @@ function App() {
         {transport}
       </>
     );
+  if (
+    view === "connexion" ||
+    ((view === "restaurant" || view === "modifier") && !role)
+  )
+    return <Login go={go} />;
+  if (view === "modifier" && role)
+    return <Manager key={role} role={role} go={go} />;
+  if (
+    ["panier", "paiement"].includes(view) &&
+    batch.some((x) => !available(x.id))
+  )
+    return (
+      <div className="desk">
+        <section className="entry">
+          Une pizza de cette commande est indisponible.
+          <button className="wide red" onClick={() => go("")}>
+            Retour à la carte
+          </button>
+        </section>
+      </div>
+    );
   const lines = cart;
   if (["panier", "paiement", "restaurant", "suivi"].includes(view))
     return (
@@ -414,7 +479,10 @@ function App() {
   return (
     <>
       <header inert={demo}>
-        <button className="brandButton" onClick={() => select(base)}>
+        <button
+          className="brandButton"
+          onClick={() => select(pizza ? first : 4)}
+        >
           <Brand pizza={pizza} />
         </button>
         <nav>
@@ -422,7 +490,7 @@ function App() {
             <button
               key={s}
               className={(panel === "book" ? 2 : base / 4) === i ? "on" : ""}
-              onClick={() => (i === 2 ? openBook() : select(i * 4))}
+              onClick={() => (i === 2 ? openBook() : select(i ? 4 : first))}
             >
               {i === 0 ? <Pizza /> : i === 1 ? <Hamburger /> : <BookOpen />}
               {s}
@@ -434,6 +502,8 @@ function App() {
             <Play size={15} fill="currentColor" />
             <span>Parcours </span>démo
           </button>
+          <SeasonPicker />
+          <Access go={go} />
           <button className="demo switchRole" onClick={() => go("restaurant")}>
             <Store size={17} />
             Restaurant
@@ -468,24 +538,20 @@ function App() {
           {!pizza && (
             <>
               <div className="tabs">
-                {[
-                  "Comptoir",
-                  "Snacks",
-                  "Brochettes",
-                  "Panés",
-                  "Spécialités",
-                ].map((x, i) => (
-                  <button
-                    key={x}
-                    aria-pressed={i === group}
-                    onClick={() => G(i)}
-                  >
-                    {x}
-                  </button>
-                ))}
+                {folders
+                  .map((f) => f.name)
+                  .map((x, i) => (
+                    <button
+                      key={x}
+                      aria-pressed={i === group}
+                      onClick={() => G(i)}
+                    >
+                      {x}
+                    </button>
+                  ))}
               </div>
               <div className="choices">
-                {snacks.slice(group * 6, group * 6 + 6).map((k) => (
+                {(folders[group] ?? folders[0]).items.map((k) => (
                   <button
                     key={k}
                     aria-pressed={l.items.includes(k)}
@@ -544,6 +610,7 @@ function App() {
         <article key={wheelMode ? "wheel" : "stage" + l.id}>
           {wheelMode ? (
             <Wheel
+              available={available}
               id={l.id}
               pick={(id) => {
                 if (id === 4) G(0);
@@ -623,7 +690,7 @@ function App() {
           </button>
           {pizza ? (
             Array.from(
-              { length: 4 },
+              { length: Math.min(4, ids.length) },
               (_, j) => ids[(startPage * 4 + j) % ids.length],
             ).map((i) => (
               <button
@@ -637,7 +704,7 @@ function App() {
             ))
           ) : (
             <button className="browse" onClick={openBook}>
-              La carte · {group + 1}/5
+              La carte · {group + 1}/{folders.length}
             </button>
           )}
           <button aria-label="Suivant" onClick={() => move(1)}>
@@ -843,7 +910,7 @@ function App() {
               <>
                 <h2>Commande simulée</h2>
                 <p>Aucun paiement ni envoi au restaurant.</p>
-                <button className="red" onClick={() => select(0)}>
+                <button className="red" onClick={() => select(first)}>
                   Retour aux pizzas
                 </button>
               </>
@@ -937,4 +1004,8 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  <Seasons>
+    <App />
+  </Seasons>,
+);

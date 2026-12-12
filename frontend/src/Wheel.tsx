@@ -4,8 +4,10 @@ import { Scene } from "./Scene";
 export function Wheel({
   id,
   pick,
+  available,
 }: {
   id: number;
+  available: (i: number) => boolean;
   pick: (id: number) => void;
 }) {
   const [angle, A] = useState(-id * 45);
@@ -49,30 +51,34 @@ export function Wheel({
         D(false);
         const target = Math.round(angle / 45);
         A(target * 45);
-        if (distance.current > 4) pick(((-target % 8) + 8) % 8);
+        const dest = ((-target % 8) + 8) % 8;
+        if (distance.current > 4 && available(dest)) pick(dest);
+        else if (!available(dest)) A(-id * 45);
       }}
     >
       <div className="hub" style={{ rotate: -angle + "deg" }}>
         <img className="seal" src="/images/identite/logo.webp" alt="Tomasyni" />
       </div>
-      {menu.slice(0, 8).map((m, i) => (
-        <button
-          key={i}
-          style={{
-            left: 50 - 36 * Math.cos((i * Math.PI) / 4) + "%",
-            top: 50 - 36 * Math.sin((i * Math.PI) / 4) + "%",
-            rotate: -angle + "deg",
-          }}
-          aria-label={"Sélectionner " + m.name}
-          onClick={(e) => {
-            if (e.detail && distance.current > 4) return;
-            A((a) => a + (((-i * 45 - (a % 360) + 540) % 360) - 180));
-            pick(i);
-          }}
-        >
-          <Scene mini l={line(i)} />
-        </button>
-      ))}
+      {menu.slice(0, 8).map((m, i) =>
+        !available(i) ? null : (
+          <button
+            key={i}
+            style={{
+              left: 50 - 36 * Math.cos((i * Math.PI) / 4) + "%",
+              top: 50 - 36 * Math.sin((i * Math.PI) / 4) + "%",
+              rotate: -angle + "deg",
+            }}
+            aria-label={"Sélectionner " + m.name}
+            onClick={(e) => {
+              if (e.detail && distance.current > 4) return;
+              A((a) => a + (((-i * 45 - (a % 360) + 540) % 360) - 180));
+              pick(i);
+            }}
+          >
+            <Scene mini l={line(i)} />
+          </button>
+        ),
+      )}
     </div>
   );
 }
