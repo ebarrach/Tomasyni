@@ -1,3 +1,4 @@
+import { persist, recover } from "./persistence";
 import { tour, end } from "./tour";
 import {
   Assistant,
@@ -80,6 +81,7 @@ function App() {
   function update(t: Ticket) {
     localStorage.setItem(orderKey, JSON.stringify(t));
     setOrder(t);
+    persist(t);
   }
   function checkout() {
     const lines = cart.length ? cart : example();
@@ -95,9 +97,19 @@ function App() {
         setView(location.hash.slice(1));
         window.scrollTo(0, 0);
       };
+    let active = true;
+    if (!read()) {
+      void recover().then((ticket) => {
+        if (active && ticket && !read()) {
+          localStorage.setItem(orderKey, JSON.stringify(ticket));
+          setOrder(ticket);
+        }
+      });
+    }
     window.addEventListener("storage", sync);
     window.addEventListener("hashchange", route);
     return () => {
+      active = false;
       window.removeEventListener("storage", sync);
       window.removeEventListener("hashchange", route);
     };

@@ -53,3 +53,15 @@ Ouvre le dossier contenant package.json, puis sélectionne Node.js 24. Lance les
 | docs | Animations et références |
 
 Les 41 pizzas sont composées en couches, sans photo finale distincte pour chaque recette. Les quatre planches de snacks sont découpées à l’affichage par les contours SVG de Scene.tsx. Les tarifs de la friterie restent exclus du total. Lors de leur confirmation, adapter aussi price dans shared/catalog.ts, les libellés de sous-total et les tests.
+
+## Hébergement
+
+Le frontend utilise le même catalogue JSON et les mêmes animations que la V6.
+Avec `VITE_API_URL`, le dernier ticket de la simulation manuelle est copié
+dans PostgreSQL. Le scénario guidé reste en mémoire. Le panier reste local.
+
+Pour lancer le frontend dans WebStorm avec Node 24, exécute `npm ci` puis
+`npm run dev`. Pour connecter une base de test, duplique `.env.example`
+en `.env`, renseigne les variables, puis lance `npm start` dans un second terminal.
+Voir [déploiement](DEPLOYMENT.md), [base de données](DATABASE.md) et
+[contribution](CONTRIBUTING.md).

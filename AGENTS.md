@@ -7,3 +7,9 @@ Lire README.md et DATA_A_VALIDER.md. Travailler à la racine avec Node.js 24 et 
 - Garder backend/src indépendant de React. La simulation locale partage un ticket entre onglets du même profil. Ne jamais collecter de carte réelle. La préférence de carte est un booléen.
 - Préserver les parcours manuel et automatique. Une commande mixte est prête uniquement après les deux validations. Tester aussi une commande simple.
 - Après modification, exécuter npm test, npm run lint et npm run build. Contrôler dans le navigateur la carte, le plateau, le panier, les deux rôles et le suivi. Signaler les contrôles non effectués.
+
+Lire ARCHITECTURE.md avant de modifier les parcours. Toute évolution du
+schéma passe par une migration numérotée. Utiliser une base de test distincte.
+Le mode Restaurant simule les deux postes avec des tickets fictifs.
+Les comptes clients, la fidélité et l’administration commerciale sont hors
+du périmètre actuel. Préserver les animations, les ressources et le responsive.
