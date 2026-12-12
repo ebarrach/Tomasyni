@@ -325,3 +325,36 @@
     margin: 0;
   }
 }
+.inventory > div {
+  position: relative;
+}
+.desk .removeEntry {
+  color: var(--red);
+  background: #fff4ed;
+  border: 1px solid #e8c5b7;
+  border-radius: 22px;
+  padding: 0 12px;
+}
+.inventory .removeEntry {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 40px;
+  padding: 0;
+  z-index: 1;
+}
+.removeEntry svg:last-of-type {
+  display: none;
+}
+@media (max-width: 760px) {
+  .desk .removeEntry {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .removeEntry svg:first-of-type {
+    display: none;
+  }
+  .removeEntry svg:last-of-type {
+    display: block;
+  }
+}
