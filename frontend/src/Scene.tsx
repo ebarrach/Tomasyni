@@ -1,4 +1,4 @@
-import { photo } from "./shop";
+import { isRetired, photo } from "./shop";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { menu, type Line } from "../../shared/catalog.ts";
 export const img = (k: string, small = false) =>
@@ -374,6 +374,7 @@ const outlines = [
   "623,1580 648,1549 1122,1304 1153,1341 709,1610 641,1627",
 ];
 export function Food({ k }: { k: string }) {
+  if (isRetired(k)) return null;
   const src = photo(k);
   if (src) return <img className="sideFood uploadFood" src={src} alt="" />;
   if (!/^s\d/.test(k)) return <img className="sideFood" src={img(k)} alt="" />;

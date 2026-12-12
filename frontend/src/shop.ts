@@ -4,6 +4,7 @@ export type Role = "mani" | "tom";
 export type Status = "visible" | "paused" | "hidden" | "archive";
 export type Folder = { id: string; name: string; items: string[] };
 export type Library = {
+  retired?: Record<string, string>;
   folders: Folder[];
   photos: Record<string, { name: string; src: string }>;
   states: Record<number, Status>;
@@ -46,6 +47,11 @@ function load(): Library {
     photos: {},
     states: {},
   };
+  for (const [id, title] of Object.entries(data.retired ?? {})) {
+    if (typeof title !== "string" || snacks.includes(id)) continue;
+    names[id] = title;
+    options[id] = [title, 0];
+  }
   for (const [id, item] of Object.entries(data.photos)) {
     names[id] = item.name;
     options[id] = [item.name, 0];
@@ -69,6 +75,9 @@ export function useLibrary() {
 }
 export function photo(k: string) {
   return library.photos[k]?.src;
+}
+export function isRetired(k: string) {
+  return Object.hasOwn(library.retired ?? {}, k) && !snacks.includes(k);
 }
 export function profile() {
   const role = sessionStorage.getItem(login) ?? localStorage.getItem(login);
@@ -121,4 +130,47 @@ export async function thumbnail(file: File) {
   canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
   return canvas.toDataURL("image/webp", 0.84);
+}
+
+export function isDefaultFolder(id: string) {
+  return /^[0-4]$/.test(id);
+}
+export function removal(
+  data: Library,
+  folderId: string,
+  action: "folder" | "clear" | "product",
+  item?: string,
+) {
+  const folder = data.folders.find((f) => f.id === folderId);
+  if (!folder) throw Error("Catégorie introuvable.");
+  if (
+    (isDefaultFolder(folderId) && action !== "product") ||
+    (action === "folder" && folder.items.some((k) => snacks.includes(k)))
+  )
+    throw Error("Catégorie protégée.");
+
+  const removed = folder.items.filter(
+    (k) =>
+      !snacks.includes(k) &&
+      Object.hasOwn(data.photos, k) &&
+      (action !== "product" || item === k),
+  );
+  if (action === "product" && !removed.length)
+    throw Error("Ce produit ne peut pas être supprimé.");
+
+  const folders = data.folders
+    .filter((f) => action !== "folder" || f.id !== folderId)
+    .map((f) =>
+      f.id === folderId
+        ? { ...f, items: f.items.filter((k) => !removed.includes(k)) }
+        : f,
+    );
+  const photos = { ...data.photos };
+  const retired = { ...data.retired };
+  for (const k of removed) {
+    if (folders.some((f) => f.items.includes(k))) continue;
+    retired[k] = photos[k].name;
+    delete photos[k];
+  }
+  return { folders, photos, retired };
 }
