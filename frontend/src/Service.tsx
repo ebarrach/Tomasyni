@@ -1,3 +1,6 @@
+import { Access, Tools } from "./Manager";
+import { useProfile } from "./shop";
+import { SeasonPicker } from "./Season";
 import { tour } from "./tour";
 import { useEffect, useState, useRef } from "react";
 import {
@@ -77,7 +80,7 @@ export function Bands({ l }: { l: Line }) {
     <div className="bands">
       <div>
         {l.items.map((k) => (
-          <span key={k}>{options[k][0]}</span>
+          <span key={k}>{options[k]?.[0] ?? "Produit local"}</span>
         ))}
       </div>
       <details>
@@ -433,7 +436,15 @@ export function Service({
     const t = setInterval(() => N(Date.now()), 5000);
     return () => clearInterval(t);
   }, []);
-  const who = guided === undefined ? station : tour(guided, 0).who;
+  const role = useProfile();
+  const who =
+    guided !== undefined
+      ? tour(guided, 0).who
+      : view === "restaurant" && role
+        ? role === "tom"
+          ? 1
+          : 0
+        : station;
   const shop = view === "restaurant",
     checkout = view === "panier" || view === "paiement";
   const now = Math.max(tick, Date.now());
@@ -455,6 +466,7 @@ export function Service({
         " min"
       : "Délai à confirmer. Attendez le message de retrait.";
   const part = order?.parts.find((x) => x.who === who);
+  if (shop && guided === undefined && !role) return null;
   return (
     <div className="service">
       <div className="top">
@@ -462,6 +474,8 @@ export function Service({
           <ArrowLeft /> Carte
         </button>
         <b>Démo · {shop ? "Restaurant" : "Client"}</b>
+        <SeasonPicker />
+        {!checkout && !shop && guided === undefined && <Access go={go} />}
         {!checkout && (
           <button
             onClick={() => go(shop ? (order ? "suivi" : "") : "restaurant")}
@@ -472,6 +486,7 @@ export function Service({
         )}
       </div>
       <div className="work">
+        {shop && role && guided === undefined && <Tools go={go} role={role} />}
         <label>
           {checkout
             ? "À emporter"
@@ -552,19 +567,21 @@ export function Service({
         ) : shop ? (
           <>
             <div className="stations">
-              {kitchens.map((k, i) => (
-                <button key={k} aria-pressed={who === i} onClick={() => W(i)}>
-                  <Brand pizza={!i} />
-                  <div>
-                    {k} · {i ? "Friterie" : "Pizzeria"}
-                    <small>
-                      {labels[
-                        order.parts.find((x) => x.who === i)?.status ?? -1
-                      ] || "Aucun plat"}
-                    </small>
-                  </div>
-                </button>
-              ))}
+              {kitchens.map((k, i) =>
+                guided === undefined && i !== who ? null : (
+                  <button key={k} aria-pressed={who === i} onClick={() => W(i)}>
+                    <Brand pizza={!i} />
+                    <div>
+                      {k} · {i ? "Friterie" : "Pizzeria"}
+                      <small>
+                        {labels[
+                          order.parts.find((x) => x.who === i)?.status ?? -1
+                        ] || "Aucun plat"}
+                      </small>
+                    </div>
+                  </button>
+                ),
+              )}
             </div>
             <div className="columns">
               <div className="box">

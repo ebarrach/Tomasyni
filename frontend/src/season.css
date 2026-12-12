@@ -1,0 +1,245 @@
+.seasonPicker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 0 12px;
+  height: 40px;
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--red);
+  background: #fff8;
+}
+.seasonPicker[data-mode="christmas"] {
+  color: #14563f;
+  border-color: #19624644;
+  background: #eff5e9;
+}
+.seasonPicker[data-mode="halloween"] {
+  color: #692b70;
+  background: #fbe8cf;
+  border-color: #cc692766;
+}
+.seasonPicker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+.seasonPicker:focus-within,
+.seasonPicker:hover {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+header:has(.seasonPicker:not([data-mode="classic"])) .brand {
+  position: relative;
+  display: block;
+  transform: scale(0.75);
+}
+header .brand:before,
+header .brand:after {
+  position: absolute;
+  pointer-events: none;
+  background: center/contain no-repeat;
+  z-index: 2;
+}
+header:has([data-mode="christmas"]) .brand:before {
+  content: "";
+  background-image: url(/images/seasons/santa.webp);
+  width: 65%;
+  height: 55%;
+  top: -19%;
+  left: -6%;
+  transform: rotate(-17deg);
+}
+header:has([data-mode="christmas"]) .brand:after {
+  content: "";
+  background-image: url(/images/seasons/scarf.webp);
+  width: 99%;
+  height: 61%;
+  bottom: -27%;
+  left: 5%;
+  transform: rotate(-5deg);
+}
+header:has([data-mode="halloween"]) .brand:before {
+  content: "";
+  background-image: url(/images/seasons/witch.webp);
+  width: 83%;
+  height: 71%;
+  top: -30%;
+  left: -13%;
+  transform: rotate(-18deg);
+}
+header:has([data-mode="halloween"]) .brand:after {
+  content: "";
+  background-image: url(/images/seasons/pumpkin.webp);
+  width: 48%;
+  height: 48%;
+  bottom: -8%;
+  right: -10%;
+}
+.weather {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 30;
+}
+.weather i {
+  position: absolute;
+  top: -30px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 4px #859aaa88;
+  animation: drift linear infinite;
+}
+.halloween i {
+  background: url(/images/seasons/leaf.webp) center/contain no-repeat;
+  box-shadow: none;
+}
+.pendant {
+  position: absolute;
+  top: 0;
+  left: 0.35%;
+  width: min(3vw, 49px);
+  opacity: 0.43;
+  transform-origin: top;
+  animation: swing 6s ease-in-out infinite alternate;
+}
+.pendant:before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 15vh;
+  margin: auto;
+  background: #a67733;
+}
+.pendant img {
+  width: 100%;
+  display: block;
+}
+.pendant:nth-child(2) {
+  left: 3.6%;
+  width: min(2vw, 32px);
+  animation-delay: -4s;
+}
+.pendant:nth-child(3) {
+  left: auto;
+  right: 3.6%;
+  width: min(2vw, 32px);
+}
+.pendant:nth-child(4) {
+  left: auto;
+  right: 0.35%;
+  animation-delay: -3s;
+}
+.pendant:nth-child(2):before,
+.pendant:nth-child(3):before {
+  height: 10vh;
+}
+.halloween .pendant:before {
+  background: none;
+}
+.halloween .pendant {
+  opacity: 0.68;
+}
+@keyframes swing {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+@keyframes drift {
+  0% {
+    transform: translate3d(-2vw, 0, 0);
+  }
+  50% {
+    transform: translate3d(2vw, 55vh, 0) rotate(130deg);
+  }
+  100% {
+    transform: translate3d(-1vw, calc(100vh + 60px), 0) rotate(270deg);
+  }
+}
+@media (max-width: 1300px) {
+  .seasonPicker span,
+  .pendant:nth-child(2),
+  .pendant:nth-child(3) {
+    display: none;
+  }
+  .seasonPicker {
+    padding: 0 6px;
+    gap: 1px;
+  }
+}
+@media (max-width: 960px) {
+  header .actions {
+    gap: 3px;
+  }
+  header .actions button {
+    padding-inline: 6px;
+  }
+  header nav {
+    gap: 5px;
+  }
+}
+@media (max-width: 760px) {
+  .pendant {
+    width: 24px;
+  }
+  .pendant:before {
+    height: 128px;
+  }
+  .seasonPicker {
+    height: 36px;
+  }
+  .top {
+    gap: 5px;
+  }
+}
+@media (max-width: 500px) {
+  header .actions button {
+    padding-inline: 4px;
+    gap: 2px;
+  }
+  header .actions .demo svg,
+  .top b {
+    display: none;
+  }
+  .seasonPicker {
+    padding: 0 3px;
+  }
+  .top .seasonPicker {
+    margin-left: auto;
+  }
+}
+@media (max-width: 360px) {
+  header .actions button {
+    font-size: 11px;
+  }
+  header .brandButton .brand {
+    width: 40px;
+  }
+  .seasonPicker svg:nth-child(2) {
+    display: none;
+  }
+  .seasonPicker {
+    min-width: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .weather i {
+    display: none;
+  }
+  .pendant {
+    animation: none;
+  }
+}
