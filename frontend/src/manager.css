@@ -1,0 +1,327 @@
+.desk {
+  min-height: 100dvh;
+  padding: clamp(12px, 4vw, 60px) 4%;
+  background: radial-gradient(ellipse at top, #fffbee, #ffe8c9);
+  overflow: auto;
+}
+.desk section {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: clamp(16px, 3vw, 38px);
+  box-shadow: 0 12px 48px #642e1014;
+  margin: auto;
+  max-width: 970px;
+}
+.desk .entry {
+  max-width: 415px;
+  text-align: center;
+  margin: 3vh auto;
+}
+.entry > img {
+  display: block;
+  width: 94px;
+  margin: 0 auto 15px;
+}
+.desk h2 {
+  font:
+    400 clamp(32px, 5vw, 52px)/1.2 Lobster,
+    cursive;
+  color: var(--red);
+  margin: 7px 0 14px;
+}
+.desk small {
+  font:
+    800 12px "DM Sans Variable",
+    sans-serif;
+  color: var(--red);
+  letter-spacing: 1px;
+}
+.desk p {
+  font-size: 14px;
+  line-height: 1.55;
+  max-width: 66ch;
+}
+.desk label {
+  display: block;
+  text-align: left;
+  font:
+    700 14px "DM Sans Variable",
+    sans-serif;
+  letter-spacing: normal;
+  color: inherit;
+  text-transform: none;
+  margin: 14px 0;
+}
+.desk input:not([type="checkbox"]),
+.desk select {
+  display: block;
+  max-width: 100%;
+  border: 1px solid #d5ba95;
+  background: #fffdf6;
+  padding: 11px 12px;
+  font: inherit;
+  color: inherit;
+  border-radius: 12px;
+}
+.desk label input:not([type="checkbox"]) {
+  width: 100%;
+  margin-top: 7px;
+  font-size: 16px;
+}
+.desk input[type="checkbox"] {
+  accent-color: var(--red);
+}
+.desk button,
+.manageBar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  font-size: 14px;
+}
+.desk .wide {
+  width: 100%;
+  margin: 5px 0;
+}
+.manageBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+}
+.manageBar .red,
+.desk .red {
+  background: var(--red);
+  border-radius: 28px;
+  padding: 10px 18px;
+  color: white;
+}
+.manageBar h3 {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.folders,
+.inventory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 10px;
+  margin: 20px auto;
+}
+.folders button,
+.inventory > div {
+  background: #fffcf6;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 14px;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+.folders button[aria-pressed="true"] {
+  border: 2px solid var(--red);
+  background: #ffead8;
+}
+.folders button:last-child {
+  border-style: dashed;
+  color: var(--red);
+}
+.folders button > div {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #b37124;
+}
+.folders button > div > div {
+  width: 39px;
+  height: 40px;
+}
+.inventory > div {
+  font-size: 14px;
+  text-align: center;
+  font-weight: 700;
+}
+.inventory > div > div,
+.editBox img {
+  display: block;
+  width: 100%;
+  height: 90px;
+  object-fit: contain;
+  margin: 0 auto 10px;
+}
+.editBox {
+  background: #f8e6ce;
+  border-radius: 18px;
+  padding: 10px 18px;
+}
+.recipeRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  font-size: 15px;
+}
+.recipeRow .recipeThumb {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  flex: none;
+}
+.recipeRow select {
+  margin-left: auto;
+}
+.sheet button:disabled {
+  filter: grayscale(1);
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+.uploadFood {
+  border-radius: 12%;
+  filter: drop-shadow(1px 3px 4px #4f200c44);
+}
+.tabs,
+.choices {
+  max-height: 184px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+.tabs {
+  max-height: 70px;
+}
+.top .access,
+.access {
+  min-width: 32px;
+  min-height: 34px;
+}
+@media (max-width: 1450px) {
+  .access span {
+    display: none;
+  }
+  .actions .access {
+    padding: 0 5px;
+  }
+  .actions .access svg {
+    margin: 0;
+    width: 18px;
+  }
+}
+@media (max-width: 1100px) {
+  header .actions {
+    gap: 2px;
+  }
+  header .actions button {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+  header nav {
+    gap: 3px;
+  }
+  header nav button {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 890px) {
+  header .actions .switchRole svg,
+  header .actions .demo:first-child svg {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  .folders,
+  .inventory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .folders button {
+    padding: 9px 5px;
+  }
+  .recipeRow {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .recipeRow .recipeThumb {
+    width: 36px;
+    height: 36px;
+  }
+  .recipeRow select {
+    padding: 8px 4px;
+  }
+  .manageBar {
+    gap: 6px;
+  }
+  .manageBar button {
+    font-size: 12px;
+  }
+  .top .access span {
+    display: none;
+  }
+}
+@media (max-width: 500px) {
+  header .actions .demo.access svg {
+    display: block;
+  }
+  header .actions button {
+    padding-inline: 3px;
+    font-size: 11px;
+  }
+  .actions .red b {
+    min-width: 16px;
+  }
+  .actions .access {
+    min-width: 27px;
+  }
+  .actions .demo.access {
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 380px) {
+  header .actions button.switchRole {
+    font-size: 0;
+    gap: 0;
+    min-width: 32px;
+  }
+  header .actions button.switchRole svg {
+    display: block;
+    margin: 0;
+    width: 19px;
+  }
+}
+.desk .entry button.wide {
+  display: flex;
+}
+.desk .entry label.keep {
+  display: flex;
+  justify-content: flex-start;
+  gap: 6px;
+}
+.recipeThumb .dish {
+  position: absolute;
+}
+.desk .recipeRow .recipeThumb .mini {
+  width: 100%;
+  height: 100%;
+}
+.desk .recipeRow b {
+  overflow-wrap: anywhere;
+}
+.top .access {
+  padding: 0 6px;
+}
+@media (min-width: 1101px) and (max-width: 1250px) {
+  header .actions button {
+    padding-inline: 10px;
+  }
+  header .actions {
+    gap: 5px;
+  }
+}
+@media (max-width: 500px) {
+  .top .access {
+    padding: 0 3px;
+  }
+  .top .access svg {
+    margin: 0;
+  }
+}
