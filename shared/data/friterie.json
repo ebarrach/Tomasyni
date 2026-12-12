@@ -1,0 +1,137 @@
+[
+  {
+    "id": "fries",
+    "name": "Cornet de frites",
+    "priceCents": null
+  },
+  {
+    "id": "s7",
+    "name": "Bicky Royal",
+    "priceCents": null
+  },
+  {
+    "id": "s4",
+    "name": "Fricandelle",
+    "priceCents": null
+  },
+  {
+    "id": "s0",
+    "name": "Cervelas",
+    "priceCents": null
+  },
+  {
+    "id": "mayo",
+    "name": "Mayonnaise",
+    "priceCents": null
+  },
+  {
+    "id": "cola",
+    "name": "Cola",
+    "priceCents": null
+  },
+  {
+    "id": "s1",
+    "name": "Cervelas XXL",
+    "priceCents": null
+  },
+  {
+    "id": "s2",
+    "name": "Hamburger Snacky",
+    "priceCents": null
+  },
+  {
+    "id": "s3",
+    "name": "Mulky Bicky Crispi",
+    "priceCents": null
+  },
+  {
+    "id": "s5",
+    "name": "Belcanto",
+    "priceCents": null
+  },
+  {
+    "id": "s6",
+    "name": "Chicken",
+    "priceCents": null
+  },
+  {
+    "id": "s8",
+    "name": "Boulette nature",
+    "priceCents": null
+  },
+  {
+    "id": "s9",
+    "name": "Boulette à l’ail",
+    "priceCents": null
+  },
+  {
+    "id": "s10",
+    "name": "Brochette nature",
+    "priceCents": null
+  },
+  {
+    "id": "s11",
+    "name": "Brochette provençale",
+    "priceCents": null
+  },
+  {
+    "id": "s12",
+    "name": "Grizzly",
+    "priceCents": null
+  },
+  {
+    "id": "s13",
+    "name": "Ardennaise",
+    "priceCents": null
+  },
+  {
+    "id": "s14",
+    "name": "Pilon de poulet",
+    "priceCents": null
+  },
+  {
+    "id": "s15",
+    "name": "Viandelle",
+    "priceCents": null
+  },
+  {
+    "id": "s16",
+    "name": "Lucifer",
+    "priceCents": null
+  },
+  {
+    "id": "s17",
+    "name": "Tenders",
+    "priceCents": null
+  },
+  {
+    "id": "s18",
+    "name": "Cheese Crack",
+    "priceCents": null
+  },
+  {
+    "id": "s19",
+    "name": "Ragouzi",
+    "priceCents": null
+  },
+  {
+    "id": "s20",
+    "name": "Croquette vol-au-vent",
+    "priceCents": null
+  },
+  {
+    "id": "s21",
+    "name": "Chix",
+    "priceCents": null
+  },
+  {
+    "id": "s22",
+    "name": "Boulette maison",
+    "priceCents": null
+  },
+  {
+    "id": "s23",
+    "name": "Fricandelle XXL",
+    "priceCents": null
+  }
+]

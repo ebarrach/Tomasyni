@@ -1,0 +1,335 @@
+.brand.mani,
+.brand.tom {
+  background: none;
+  box-shadow: none;
+  width: clamp(62px, 6.6vw, 92px);
+  aspect-ratio: 1;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px #50230044);
+}
+.brand.mani img,
+.tom.brand img,
+.seal {
+  width: 100%;
+  transform: none;
+  position: static;
+  clip-path: polygon(
+    51% 1%,
+    62% 2%,
+    72% 5%,
+    81% 10%,
+    87% 16%,
+    94% 21%,
+    100% 30%,
+    98% 34%,
+    100% 46%,
+    98% 60%,
+    95% 73%,
+    88% 76%,
+    79% 85%,
+    67% 91%,
+    53% 94%,
+    39% 93%,
+    26% 88%,
+    22% 85%,
+    13% 87%,
+    11% 74%,
+    6% 63%,
+    4% 50%,
+    5% 39%,
+    10% 27%,
+    15% 23%,
+    18% 10%,
+    24% 11%,
+    36% 4%
+  );
+}
+.hub .seal {
+  width: 89%;
+}
+.portrait {
+  width: 44px;
+  height: 44px;
+}
+.face.mani img,
+.face.tom img {
+  width: 425%;
+  transform: translate(-50%, -25%);
+  top: 45%;
+  left: 50%;
+}
+.face.tom img {
+  width: 282%;
+  transform: translate(-51%, -27%);
+  top: 47%;
+}
+.long {
+  font-size: min(5.15vw, 9vh);
+}
+.trayTitle {
+  font-size: min(4vw, 7vh);
+  margin: 12px 0;
+}
+.trayTitle br {
+  display: none;
+}
+.trayTitle em {
+  margin-left: 0.15em;
+}
+.tabs,
+.choices {
+  display: flex;
+  gap: 6px;
+  max-width: 480px;
+}
+.tabs {
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.tabs button {
+  font-size: 12px;
+  border-bottom: 2px solid transparent;
+  padding: 4px;
+}
+.tabs button[aria-pressed="true"] {
+  color: var(--red);
+  border-color: currentColor;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.choices button {
+  background: #fffcf4;
+  border: 1px solid #e8ceb0;
+  border-radius: 14px;
+  flex-direction: column;
+  font-size: 12px;
+  gap: 3px;
+  padding: 7px 2px;
+}
+.choices button[aria-pressed="true"] {
+  border-color: var(--red);
+  color: var(--red);
+  background: #ffe5cb;
+}
+.choices .sideFood,
+.choices .boat,
+.icon {
+  width: 78px;
+  height: 45px;
+}
+.sample {
+  width: 80%;
+  height: 200px;
+}
+.sample .sideFood,
+.icon .sideFood {
+  width: 100%;
+  height: 100%;
+}
+.boat,
+.sideFood,
+.boat svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.boat svg {
+  filter: drop-shadow(1px 3px 2px #4f200c44);
+}
+.spreadFood {
+  position: absolute;
+  inset: 10%;
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 4%;
+  place-items: center;
+}
+.portion {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  animation: dropItem 0.65s both;
+  filter: drop-shadow(2px 6px 4px #48180755);
+}
+.portion > * {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.portion .boat {
+  height: 78%;
+  border-radius: 16%;
+  background: linear-gradient(170deg, #fffcf5, #eee1cc 44%, #fff);
+  padding: 5%;
+  border: 3px solid ivory;
+  box-shadow:
+    inset 0 0 12px #82542855,
+    0 3px #d2bd9e;
+}
+.portion:only-child .boat {
+  width: 70%;
+  height: 64%;
+}
+.portion .sideFood {
+  width: 62%;
+  height: 62%;
+}
+.cone {
+  height: 90%;
+  aspect-ratio: 1;
+  max-width: 100%;
+  max-height: 100%;
+}
+.cone > div {
+  position: absolute;
+  inset: 35% 9% 0;
+  background: linear-gradient(105deg, #af8e68, #fff5da 35%, #dfb786 80%);
+  clip-path: polygon(0 0, 48% 13%, 100% 0, 55% 100%, 45% 100%);
+  display: grid;
+  place-items: center;
+}
+.cone .seal {
+  width: 38%;
+  margin-bottom: 13%;
+}
+@keyframes dropItem {
+  0% {
+    translate: 30% -160%;
+    rotate: 65deg;
+    scale: 1.55;
+    opacity: 0;
+  }
+  65% {
+    translate: 0 3%;
+    opacity: 1;
+  }
+  80% {
+    translate: 0 -6%;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+.fold {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  animation: closePie 0.8s 2.45s both;
+}
+.fold img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 9px 7px #471a1255);
+}
+.pie:has(.fold) > :not(.fold) {
+  animation: hidePie 0.6s 2.45s both;
+}
+@keyframes closePie {
+  from {
+    transform: perspective(500px) rotateX(-85deg);
+    opacity: 0;
+  }
+}
+@keyframes hidePie {
+  to {
+    opacity: 0;
+    transform: scaleY(0.5);
+  }
+}
+.mini:has(.fold) > :not(.fold) {
+  display: none;
+}
+footer .browse {
+  width: auto;
+  padding: 0 15px;
+  border-radius: 24px;
+}
+.sheet b {
+  white-space: nowrap;
+}
+.row:disabled {
+  opacity: 0.75;
+}
+@media (max-width: 760px) {
+  .long,
+  .trayTitle {
+    font-size: min(8.5vw, 41px);
+  }
+  .tabs,
+  .choices {
+    justify-content: center;
+    margin: 6px auto;
+  }
+  .tabs {
+    gap: 2px;
+  }
+  .tabs button {
+    font-size: 11px;
+  }
+  .choices .sideFood,
+  .choices .boat {
+    height: 35px;
+  }
+  .choices button {
+    font-size: 11px;
+  }
+  .trayTitle {
+    margin: 0;
+  }
+  .brand.tom,
+  .brand.mani {
+    width: 58px;
+  }
+  .sheet button {
+    font-size: 15px;
+  }
+  .sheet b {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portion,
+  .fold {
+    animation: none;
+  }
+  .pie:has(.fold) > :not(.fold) {
+    display: none;
+  }
+}
+@media (max-width: 1020px) {
+  header .actions button {
+    padding-inline: 10px;
+    gap: 6px;
+  }
+  header nav {
+    gap: 10px;
+  }
+}
+@media (max-width: 480px) {
+  header .actions button {
+    font-size: 12px;
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  header .actions svg {
+    width: 16px;
+  }
+  header .actions {
+    gap: 4px;
+  }
+  header .brand {
+    width: 48px;
+  }
+}
+@media (max-width: 360px) {
+  header .switchRole svg,
+  header .demo:first-child svg {
+    display: none;
+  }
+}

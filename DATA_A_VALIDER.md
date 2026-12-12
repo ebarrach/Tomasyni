@@ -1,0 +1,4 @@
+# Carte V4
+La source des 41 lignes est la carte photographiée transmise le 12 décembre 2026. Graphies reprises ou légèrement normalisées. Vérifier la dénomination « rapes » sur la Pizza du chef. Les ingrédients sont descriptifs. Le restaurant doit confirmer les recettes, allergènes et traces avant tout usage réel.
+Les 24 snacks proviennent des quatre captures fournies, avec masques SVG. Le cornet, la mayonnaise et le cola restent des exemples de la démo précédente. Aucun tarif de friterie fourni. Le plateau est exclu des calculs et toute transaction est fictive.
+Les illustrations des recettes, portions, durées et mouvements sont indicatives. Confirmer les droits sur les images, le logo et les portraits avant exploitation commerciale. Les vues client et cuisine partagent uniquement les données locales du même navigateur.
